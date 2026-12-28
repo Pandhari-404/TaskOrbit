@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:taskorbit_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+
+taskorbit:
+  seed:
+    demo-enabled: false
+  rate-limit:
+    auth-requests-per-minute: 500
+  jwt:
+    secret: dGVzdF9zZWNyZXRfZm9yX3Rhc2tvcmJpdF9qd3RfdG9rZW5zX2F0X2xlYXN0XzMyX2J5dGVzX2xvbmc=

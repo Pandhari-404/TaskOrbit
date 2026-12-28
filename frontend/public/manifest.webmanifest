@@ -1,0 +1,10 @@
+{
+  "name": "TaskOrbit Field Service",
+  "short_name": "TaskOrbit",
+  "description": "Manage Every Service. Track Every Task. Grow Your Business.",
+  "start_url": "/tech",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": []
+}

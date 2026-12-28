@@ -1,0 +1,18 @@
+# Local runnable profile using embedded H2 (PostgreSQL compatibility mode)
+# Useful when running TaskOrbit locally without a running PostgreSQL service.
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/taskorbit;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+
+taskorbit:
+  seed:
+    demo-enabled: true
