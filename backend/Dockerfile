@@ -13,4 +13,4 @@ COPY --from=builder /app/target/taskorbit-backend-*.jar app.jar
 USER taskorbit
 EXPOSE 8080
 ENV JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -Duser.timezone=Asia/Kolkata"
-ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
+ENTRYPOINT ["sh", "-c", "if [ -z \"$DB_URL\" ] && [ -n \"$DATABASE_URL\" ]; then export DB_URL=\"jdbc:postgresql://$(echo \"$DATABASE_URL\" | sed -E 's#^postgres(ql)?://([^@]+@)?##; s#\\?.*$##')\"; fi; exec java $JAVA_OPTS -jar app.jar"]
